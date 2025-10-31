@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date Difference Calculator</title>
+</head>
+<body>
+    <h1>Calculate Difference Between Two Dates</h1>
+
+    <form method="GET" action="/date-difference">
+        <label for="date1">Start Date:</label>
+        <input type="date" id="date1" name="date1" required
+               value="{{ date1 if date1 else '' }}">
+        <br><br>
+
+        <label for="date2">End Date:</label>
+        <input type="date" id="date2" name="date2" required
+               value="{{ date2 if date2 else '' }}">
+        <br><br>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if diff is not none %}
+        <h2>Result:</h2>
+        <p>Difference between {{ date1 }} and {{ date2 }} is
+           <strong>{{ diff }} days</strong>.</p>
+    {% endif %}
+</body>
+</html>
